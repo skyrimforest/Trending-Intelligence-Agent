@@ -69,7 +69,6 @@ def get_github_trending() -> Optional[TrendingList]:
     # 构建提示词，要求返回 JSON 格式
     prompt = f"""
     请从下面的 Markdown 内容中，提取 Github Trending 项目列表。
-    只提取前 5 个项目即可。
     
     返回格式：必须是有效的 JSON，结构如下：
     {{
