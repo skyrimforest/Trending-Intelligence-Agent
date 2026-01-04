@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  neo4j:
+    image: neo4j:5.12.0  # 建议指定具体版本以保持环境稳定
+    container_name: neo4j_kg
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - ./data:/data          # 数据库文件
+      - ./logs:/logs          # 日志
+      - ./import:/var/lib/neo4j/import # 方便后续 CSV 批量导入
+      - ./plugins:/plugins    # 存放插件（如 APOC）
+    environment:
+      - NEO4J_AUTH=neo4j/123456  # 初始用户名和密码
+      - NEO4J_PLUGINS=["apoc"] # 自动安装常用的算法库
